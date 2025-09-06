@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap');
+
+/* Mahabali Development Design System - Premium Black, Yellow, White, Orange Theme */
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 5%;
+
+    /* Premium Yellow Palette */
+    --primary: 45 100% 50%;
+    --primary-dark: 38 100% 40%;
+    --primary-light: 48 100% 65%;
+    --primary-glow: 45 100% 75%;
+
+    /* Vibrant Orange Palette */
+    --accent: 20 100% 55%;
+    --accent-dark: 16 100% 45%;
+    --accent-light: 24 100% 65%;
+
+    /* Premium Black and Gray Palette */
+    --neutral: 0 0% 8%;
+    --neutral-dark: 0 0% 2%;
+    --neutral-light: 0 0% 15%;
+    --neutral-muted: 0 0% 25%;
+
+    /* Professional Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(45 100% 50%), hsl(20 100% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(20 100% 55%), hsl(16 100% 45%));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 2% / 0.95), hsl(0 0% 8% / 0.9));
+    --gradient-dark: linear-gradient(135deg, hsl(0 0% 5%), hsl(0 0% 10%));
+
+    /* Premium Shadows with Yellow/Orange Glow */
+    --shadow-card: 0 4px 15px -2px hsl(0 0% 0% / 0.15), 0 2px 8px -1px hsl(45 100% 50% / 0.1);
+    --shadow-hero: 0 25px 35px -10px hsl(45 100% 50% / 0.3), 0 10px 20px -5px hsl(20 100% 55% / 0.2);
+    --shadow-elevated: 0 15px 25px -5px hsl(0 0% 0% / 0.2), 0 5px 15px -3px hsl(45 100% 50% / 0.15);
+    --shadow-glow: 0 0 30px hsl(45 100% 50% / 0.3), 0 0 60px hsl(20 100% 55% / 0.2);
+
+    /* Smooth Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-glow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 98%;
+  }
+
+  /* Apply Montserrat font to all elements */
+  * {
+    @apply border-border;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-dark;
+  }
+}
+
+/* Premium Professional Component Styles */
+@layer components {
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .card-premium {
+    @apply bg-card border border-border/50 rounded-xl shadow-[var(--shadow-card)] transition-[var(--transition-smooth)] hover:shadow-[var(--shadow-elevated)] hover:-translate-y-2 hover:border-primary/30;
+  }
+  
+  .card-glow {
+    @apply card-premium hover:shadow-[var(--shadow-glow)] hover:border-primary/50;
+  }
+  
+  .btn-hero {
+    @apply bg-accent text-white px-8 py-4 rounded-xl font-semibold transition-[var(--transition-glow)] hover:shadow-[var(--shadow-hero)] hover:scale-105 hover:bg-accent-dark active:scale-95;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-neutral-dark px-6 py-3 rounded-xl font-medium transition-[var(--transition-glow)] hover:shadow-[var(--shadow-glow)] hover:scale-105 active:scale-95;
+  }
+  
+  .btn-outline-premium {
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-xl font-medium transition-[var(--transition-glow)] hover:bg-primary hover:text-neutral-dark hover:shadow-[var(--shadow-glow)] active:scale-95;
+  }
+  
+  .section-padding {
+    @apply py-20 px-4 md:px-6 lg:px-8;
+  }
+  
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+  
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .text-gradient-accent {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .bg-gradient-dark {
+    background: var(--gradient-dark);
+  }
+  
+  /* Mobile Menu Slide Animation */
+  .mobile-menu-enter {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  
+  .mobile-menu-enter-active {
+    transform: translateX(0);
+    opacity: 1;
+    transition: var(--transition-smooth);
+  }
+  
+  .mobile-menu-exit {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  
+  .mobile-menu-exit-active {
+    transform: translateX(-100%);
+    opacity: 0;
+    transition: var(--transition-smooth);
+  }
+  
+  .animate-counter {
+    animation: countUp 2s ease-out forwards;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+  
+  .animate-glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+  
+  .animate-zoom-in {
+    animation: zoom-in 15s ease-in-out infinite alternate;
+  }
+}
+
+/* Premium Animations */
+@keyframes countUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(45 100% 50% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(45 100% 50% / 0.6), 0 0 60px hsl(20 100% 55% / 0.4);
+  }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoom-in {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Grid Utilities */
+.grid-auto-fit {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.grid-services {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
